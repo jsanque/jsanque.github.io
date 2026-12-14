@@ -75,7 +75,7 @@ html {
 
 .hero {
   position: relative;
-  overflow: hidden;
+  z-index: 2; /* keeps the Contact pop-up above the next section */
   min-height: calc(100vh - 72px); /* screen height minus the sticky navbar */
   display: flex;
   align-items: center;
@@ -88,7 +88,15 @@ html {
   background-size: 24px 24px, 100% 100%;
 }
 
-/* soft blurred glow behind the photo */
+/* soft blurred glow behind the photo (clipped by its wrapper, not the hero,
+   so the Contact pop-up can extend past the hero) */
+.hero-glow-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .hero-glow {
   position: absolute;
   width: 420px;
@@ -176,31 +184,187 @@ html {
   transform: translateY(-2px);
 }
 
-/* Social icons */
-.hero-icons {
-  gap: 12px;
-  margin-top: 24px;
+/* Contact Me pop-up */
+.contact-caret {
+  margin-left: 8px;
+  font-size: 0.85em;
+  transition: transform 0.3s;
 }
 
-.circle-icon {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  width: 46px;
-  height: 46px;
+.btn-hero-outline[aria-expanded="true"] .contact-caret {
+  transform: rotate(180deg);
+}
+
+.btn-hero-outline[aria-expanded="true"] {
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  color: var(--white);
-  font-size: 20px;
-  transition: 0.3s;
+  border-color: var(--white);
 }
 
-.circle-icon:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--navy-950);
-  transform: translateY(-4px);
+.contact-menu {
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  padding: 1.75rem;
+  border-radius: 24px;
+  background: var(--navy-800);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  color: var(--text);
+  text-align: left;
+}
+
+.contact-menu.show {
+  animation: popIn 0.2s ease-out;
+}
+
+.contact-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* "Let's talk": same style as the section titles, accent on "talk" */
+.contact-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.contact-title .highlight {
+  color: var(--accent);
+}
+
+.contact-close {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.contact-close:hover,
+.contact-close:focus-visible {
+  background: rgba(96, 165, 250, 0.12);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: var(--white);
+}
+
+.contact-sub {
+  margin: 0.5rem 0 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 300;
+}
+
+.contact-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Each option is a small card, like the skill tags and bento boxes */
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--navy-700);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.contact-row:hover,
+.contact-row:focus-within {
+  background: rgba(96, 165, 250, 0.1);
+  border-color: rgba(96, 165, 250, 0.35);
+  transform: translateY(-2px);
+}
+
+.contact-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 1.15rem;
+}
+
+.contact-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.contact-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.contact-arrow {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.contact-row:hover .contact-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.contact-copy {
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.contact-copy:hover,
+.contact-copy:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--white);
+}
+
+.contact-copy.copied {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--white);
+}
+
+/* opacity only: Bootstrap positions the menu with transform */
+@keyframes popIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 /* Profile photo */
@@ -271,9 +435,15 @@ html {
   }
 
   .btn-hero-solid,
-  .btn-hero-outline {
+  .btn-hero-outline,
+  .contact-dropdown {
     width: 100%;
     justify-content: center;
+  }
+
+  .contact-menu {
+    width: 100%;
+    padding: 1.25rem;
   }
 
   .hero-text,
