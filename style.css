@@ -1,11 +1,22 @@
-/* ===== Color & typography tokens ===== */
+/* ===== Color & typography tokens (dark navy theme) ===== */
 :root {
-  --green-900: #1b4d1f;   /* darkest: gradient start, hover states */
-  --green-700: #2e7d32;   /* primary brand green */
-  --green-500: #43a047;   /* gradient end (still readable with white text) */
-  --green-100: #e8f5e9;   /* soft tint for backgrounds */
-  --text-dark: #1f2a1f;
-  --text-muted: #5f6b5f;
+  /* Navy backgrounds, darkest to lightest */
+  --navy-950: #070d1c;   /* navbar */
+  --navy-900: #0a1224;   /* page background */
+  --navy-850: #0e1a33;   /* alternate section background */
+  --navy-800: #13213f;   /* boxes and cards */
+  --navy-700: #1a2b4f;   /* raised elements, tags */
+  --navy-600: #1e3a7a;   /* hero gradient end */
+
+  /* Blue accent */
+  --accent: #60a5fa;        /* icons, eyebrows, highlights */
+  --accent-strong: #2563eb; /* buttons (white text passes contrast) */
+  --accent-hover: #1d4ed8;
+  --accent-soft: #bfdbfe;   /* light tint for text on dark gradients */
+
+  --text: #e6edf7;
+  --text-muted: #9fb0cc;
+  --border: rgba(148, 178, 255, 0.14);
   --white: #ffffff;
 
   --font-main: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -14,7 +25,8 @@
 /* ===== Base ===== */
 body {
   font-family: var(--font-main);
-  color: var(--text-dark);
+  background-color: var(--navy-900);
+  color: var(--text);
   line-height: 1.7;
 }
 
@@ -37,20 +49,22 @@ section {
 }
 
 /* ===== Navbar ===== */
-.navbar-brand-green {
-  background-color: var(--green-900);
+.navbar-brand-dark {
+  background-color: rgba(7, 13, 28, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
 }
 
-.navbar-brand-green .nav-link {
+.navbar-brand-dark .nav-link {
   color: var(--white);
   font-weight: 500;
-  opacity: 0.85;
-  transition: opacity 0.2s;
+  opacity: 0.8;
+  transition: opacity 0.2s, color 0.2s;
 }
 
-.navbar-brand-green .nav-link:hover,
-.navbar-brand-green .nav-link:focus {
-  color: var(--white);
+.navbar-brand-dark .nav-link:hover,
+.navbar-brand-dark .nav-link:focus {
+  color: var(--accent);
   opacity: 1;
 }
 
@@ -69,8 +83,8 @@ html {
   color: var(--white);
   /* dot pattern on top of the gradient */
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.10) 1.5px, transparent 1.5px),
-    linear-gradient(135deg, var(--green-900) 0%, var(--green-700) 55%, var(--green-500) 100%);
+    radial-gradient(rgba(255, 255, 255, 0.07) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 45%, var(--navy-600) 100%);
   background-size: 24px 24px, 100% 100%;
 }
 
@@ -82,7 +96,7 @@ html {
   right: 8%;
   top: 10%;
   border-radius: 50%;
-  background: rgba(165, 214, 167, 0.25);
+  background: rgba(96, 165, 250, 0.22);
   filter: blur(90px);
   pointer-events: none;
 }
@@ -93,7 +107,7 @@ html {
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #c8e6c9;
+  color: var(--accent);
 }
 
 .hero-name {
@@ -112,13 +126,13 @@ html {
 }
 
 .hero-role .highlight {
-  color: #a5d6a7;
+  color: var(--accent);
 }
 
 .about-text {
   max-width: 32rem;
   font-weight: 300;
-  color: #f1f8f1;
+  color: var(--text-muted);
 }
 
 /* Hero buttons */
@@ -130,33 +144,33 @@ html {
   padding: 0 28px;
   border-radius: 999px;
   font-weight: 600;
-  transition: background 0.3s, transform 0.3s;
+  transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s;
 }
 
 .btn-hero-solid {
-  background: var(--white);
-  color: var(--green-900);
-  border: 2px solid var(--white);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  background: var(--accent-strong);
+  color: var(--white);
+  border: 2px solid var(--accent-strong);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
 }
 
 .btn-hero-solid:hover,
 .btn-hero-solid:focus {
-  background: var(--green-100);
-  border-color: var(--green-100);
-  color: var(--green-900);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--white);
   transform: translateY(-2px);
 }
 
 .btn-hero-outline {
   background: transparent;
   color: var(--white);
-  border: 2px solid rgba(255, 255, 255, 0.85);
+  border: 2px solid rgba(255, 255, 255, 0.5);
 }
 
 .btn-hero-outline:hover,
 .btn-hero-outline:focus {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--white);
   border-color: var(--white);
   transform: translateY(-2px);
@@ -174,7 +188,8 @@ html {
   align-items: center;
   width: 46px;
   height: 46px;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
   border-radius: 50%;
   color: var(--white);
   font-size: 20px;
@@ -182,8 +197,9 @@ html {
 }
 
 .circle-icon:hover {
-  background: var(--white);
-  color: var(--green-700);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--navy-950);
   transform: translateY(-4px);
 }
 
@@ -193,8 +209,8 @@ html {
   max-width: 320px;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border: 8px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28), 0 0 0 18px rgba(255, 255, 255, 0.06);
+  border: 8px solid rgba(96, 165, 250, 0.3);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 18px rgba(96, 165, 250, 0.06);
 }
 
 /* Scroll-down arrow */
@@ -209,13 +225,13 @@ html {
   align-items: center;
   justify-content: center;
   color: var(--white);
-  opacity: 0.85;
+  opacity: 0.7;
   font-size: 1.75rem;
   animation: bounce 1.8s ease-in-out infinite;
 }
 
 .scroll-down:hover {
-  color: var(--white);
+  color: var(--accent);
   opacity: 1;
 }
 
@@ -281,18 +297,216 @@ html {
   }
 }
 
+/* ===== Section headings (shared) ===== */
+section[id] {
+  scroll-margin-top: 72px; /* so the sticky navbar doesn't cover headings */
+}
+
+.section-eyebrow {
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* ===== About (bento) ===== */
+.about {
+  background-color: var(--navy-900);
+}
+
+.bento-box {
+  position: relative;
+  padding: 2rem;
+  border-radius: 24px;
+  background: var(--navy-800);
+  border: 1px solid var(--border);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.bento-box:hover {
+  transform: translateY(-4px);
+  border-color: rgba(96, 165, 250, 0.35);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.bento-box h3 {
+  font-size: 1.35rem;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+/* Icon + heading on one line */
+.bento-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1.25rem;
+}
+
+.bento-header h3 {
+  margin-bottom: 0;
+}
+
+.bento-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(96, 165, 250, 0.15);
+  color: var(--accent);
+  font-size: 1.35rem;
+}
+
+/* The big left box stands out with a blue gradient */
+.bento-about {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* center content when the box is taller than its text */
+  align-items: flex-start;
+  padding: 2.5rem;
+  color: var(--white);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.06) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, var(--navy-800), var(--navy-600));
+  background-size: 22px 22px, 100% 100%;
+}
+
+.bento-about h3 {
+  color: var(--white);
+  font-size: 1.75rem;
+}
+
+.bento-about p {
+  color: var(--text);
+  font-weight: 300;
+  font-size: 1.05rem;
+}
+
+.bento-about .bento-icon {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+
+.bento-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1.5rem;
+}
+
+.bento-tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.bento-tags span i {
+  color: var(--accent);
+}
+
+/* Skills */
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--navy-700);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.skill-list li i {
+  color: var(--accent);
+}
+
+.skill-group {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.skill-list + .skill-group {
+  margin-top: 1.25rem;
+}
+
+/* Education */
+.edu-item h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.edu-school {
+  margin-bottom: 0.25rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.edu-years {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
 /* ===== Projects ===== */
 .Projects {
-  background-color: var(--green-100);
+  background-color: var(--navy-850);
 }
 
 .Projects h3 {
-  color: var(--green-900);
+  color: var(--white);
   font-size: 2rem;
 }
 
+.Projects .card {
+  background-color: var(--navy-800);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.Projects .card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(96, 165, 250, 0.35);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
 .card-title {
-  color: var(--green-900);
+  color: var(--white);
 }
 
 .card-text {
@@ -302,15 +516,15 @@ html {
 
 /* ===== Buttons ===== */
 .btn-brand {
-  background-color: var(--green-700);
-  border-color: var(--green-700);
+  background-color: var(--accent-strong);
+  border-color: var(--accent-strong);
   color: var(--white);
   font-weight: 500;
 }
 
 .btn-brand:hover,
 .btn-brand:focus {
-  background-color: var(--green-900);
-  border-color: var(--green-900);
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
   color: var(--white);
 }
