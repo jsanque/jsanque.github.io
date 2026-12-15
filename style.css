@@ -63,7 +63,8 @@ section {
 }
 
 .navbar-brand-dark .nav-link:hover,
-.navbar-brand-dark .nav-link:focus {
+.navbar-brand-dark .nav-link:focus,
+.navbar-brand-dark .nav-link[aria-current="page"] {
   color: var(--accent);
   opacity: 1;
 }
@@ -364,28 +365,6 @@ html {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 18px rgba(96, 165, 250, 0.06);
 }
 
-/* Scroll-down arrow */
-.scroll-down {
-  position: absolute;
-  left: 50%;
-  bottom: 20px;
-  width: 44px;
-  height: 44px;
-  margin-left: -22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--white);
-  opacity: 0.7;
-  font-size: 1.75rem;
-  animation: bounce 1.8s ease-in-out infinite;
-}
-
-.scroll-down:hover {
-  color: var(--accent);
-  opacity: 1;
-}
-
 /* Fade-in on load */
 .hero-text {
   animation: fadeLeft 0.8s ease-out both;
@@ -403,11 +382,6 @@ html {
 @keyframes fadeRight {
   from { opacity: 0; transform: translateX(24px); }
   to   { opacity: 1; transform: none; }
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(8px); }
 }
 
 /* Phones: smaller photo, tighter links, fade up instead of sideways */
@@ -449,15 +423,15 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-text,
-  .hero-photo-col,
-  .scroll-down {
+  .hero-photo-col {
     animation: none;
   }
 }
 
 /* ===== Section headings (shared) ===== */
-section[id] {
-  scroll-margin-top: 72px; /* so the sticky navbar doesn't cover headings */
+/* About and Projects pages: fill the screen below the navbar */
+.page-section {
+  min-height: calc(100vh - 72px);
 }
 
 .section-eyebrow {
@@ -642,11 +616,6 @@ section[id] {
 /* ===== Projects ===== */
 .Projects {
   background-color: var(--navy-850);
-}
-
-.Projects h3 {
-  color: var(--white);
-  font-size: 2rem;
 }
 
 .Projects .card {

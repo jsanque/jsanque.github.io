@@ -18,16 +18,16 @@
 
   <nav class="navbar navbar-expand-lg sticky-top p-3 navbar-brand-dark">
     <div class="container-fluid">
-      <img src="images/Union.svg" alt="Bootstrap" width="55" height="24">
+      <img src="images/Union.svg" alt="Jeremy Portfolio" width="55" height="24">
       <ul class="nav justify-content-end">
         <li class="nav-item">
-          <a class="nav-link" aria-current="page" href="#">Home</a>
+          <a class="nav-link" aria-current="page" href="index.html">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="about.html">About</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#projects">Projects</a>
+          <a class="nav-link" href="projects.html">Projects</a>
         </li>
       </ul>
     </div>
@@ -44,7 +44,7 @@
           <p class="about-text mx-auto mx-md-0">Senior year student building secure, scalable, and user-centered applications, and always learning something new.</p>
 
           <div class="hero-links justify-content-center justify-content-md-start">
-            <a href="#projects" class="hero-link">View Resume</a>
+            <a href="projects.html" class="hero-link">View Resume</a>
             <div class="dropdown">
               <button type="button" class="hero-link" id="contactToggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-popper-config='{"modifiers":[{"name":"offset","options":{"offset":[0,16]}},{"name":"preventOverflow","options":{"padding":16}}]}' aria-expanded="false">
                 Contact Me <i class="bi bi-chevron-down contact-caret"></i>
@@ -99,111 +99,7 @@
         </div>
       </div>
     </div>
-
-    <a href="#projects" class="scroll-down" aria-label="Scroll to projects"><i class="bi bi-chevron-down"></i></a>
   </section>
-  
-  <section id="about" class="about">
-    <div class="container">
-      <div class="text-center mb-5">
-        <p class="section-eyebrow">Get to know me</p>
-        <h2 class="section-title">About Me</h2>
-      </div>
-
-      <div class="row g-4">
-        <!-- Left: description -->
-        <div class="col-lg-6">
-          <div class="bento-box bento-about h-100">
-            <div class="bento-header">
-              <div class="bento-icon"><i class="bi bi-person-fill"></i></div>
-              <h3>Who I am</h3>
-            </div>
-            <p>I'm Jeremy, a senior year student and aspiring web and backend developer. I enjoy building secure, scalable, and user-centered applications, from simple, clean front-end pages to the logic that powers them behind the scenes.</p>
-            <p>I'm committed to continuous learning and aim to grow into a Software Engineer who delivers reliable, high-quality software.</p>
-            <div class="bento-tags">
-              <span><i class="bi bi-geo-alt-fill"></i> Batangas, Philippines</span>
-              <span><i class="bi bi-lightning-charge-fill"></i> Open to internships</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: skills + education stacked -->
-        <div class="col-lg-6 d-flex flex-column gap-4">
-          <div class="bento-box">
-            <div class="bento-header">
-              <div class="bento-icon"><i class="bi bi-code-slash"></i></div>
-              <h3>Skills</h3>
-            </div>
-            <h4 class="skill-group">Frontend</h4>
-            <ul class="skill-list">
-              <li><i class="bi bi-filetype-html"></i> HTML</li>
-              <li><i class="bi bi-filetype-css"></i> CSS</li>
-              <li><i class="bi bi-filetype-js"></i> JavaScript</li>
-              <li><i class="bi bi-bootstrap-fill"></i> Bootstrap</li>
-            </ul>
-
-            <h4 class="skill-group">Backend</h4>
-            <ul class="skill-list">
-              <li><i class="bi bi-filetype-py"></i> Python</li>
-              <li><i class="bi bi-filetype-php"></i> PHP</li>
-              <li><i class="bi bi-database-fill"></i> MySQL</li>
-            </ul>
-
-            <h4 class="skill-group">Tools</h4>
-            <ul class="skill-list">
-              <li><i class="bi bi-git"></i> Git &amp; GitHub</li>
-              <li><i class="bi bi-cloud-arrow-down-fill"></i> REST APIs</li>
-            </ul>
-          </div>
-
-          <div class="bento-box">
-            <div class="bento-header">
-              <div class="bento-icon"><i class="bi bi-mortarboard-fill"></i></div>
-              <h3>Education</h3>
-            </div>
-            <div class="edu-item">
-              <h4> BS Information Technology</h4>
-              <p class="edu-school">Polytechnic University of the Philippines</p>
-              <p class="edu-years">2023 – Present · Senior year</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="Projects">
-    <div class="container my-5" id="projects">
-      <div class="row justify-content-center text-center">
-        <div class="col">
-          <h3>Projects</h3>
-        </div>
-      </div>
-
-      <div class="row justify-content-center g-4 my-5" id="projectsRow">
-      </div>
-    </div>
-  </section>
-
-  <script src="projects.js"></script>
-  <script>
-    var projectsRow = document.getElementById("projectsRow");
-
-    for (var i = 0; i < projectItems.length; i++) {
-      projectsRow.innerHTML += `
-        <div class="col-12 col-sm-6 col-lg-3 d-flex justify-content-center">
-          <div class="card" style="width: 100%;">
-            <img src="${projectItems[i].image}" class="card-img-top" alt="${projectItems[i].title}">
-            <div class="card-body">
-              <h5 class="card-title">${projectItems[i].title}</h5>
-              <p class="card-text">${projectItems[i].description}</p>
-              <a href="${projectItems[i].link}" class="btn btn-brand" target="_blank" rel="noopener noreferrer">View</a>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-  </script>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
