@@ -10,17 +10,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../style.css">
 </head>
 
 <body>
 
   <nav class="navbar navbar-expand-lg sticky-top p-3 navbar-brand-dark">
     <div class="container-fluid">
-      <img src="images/Union.svg" alt="Jeremy Portfolio" width="55" height="24">
+      <img src="../images/Union.svg" alt="Jeremy Portfolio" width="55" height="24">
       <ul class="nav justify-content-end">
         <li class="nav-item">
-          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="../index.html">Home</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="about.html">About</a>
@@ -44,7 +44,7 @@
     </div>
   </section>
 
-  <script src="projects.js"></script>
+  <script src="../projects.js"></script>
   <script>
     var projectsRow = document.getElementById("projectsRow");
 
@@ -52,7 +52,7 @@
       projectsRow.innerHTML += `
         <div class="col-12 col-sm-6 col-lg-3 d-flex justify-content-center">
           <div class="card" style="width: 100%;">
-            <img src="${projectItems[i].image}" class="card-img-top" alt="${projectItems[i].title}">
+            <img src="../${projectItems[i].image}" class="card-img-top" alt="${projectItems[i].title}">
             <div class="card-body">
               <h5 class="card-title">${projectItems[i].title}</h5>
               <p class="card-text">${projectItems[i].description}</p>
